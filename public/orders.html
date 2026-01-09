@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - E-Commerce Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📦 My Orders</h1>
+            <div class="header-actions">
+                <span id="user-name" style="color: var(--text-muted);"></span>
+                <a href="shop.html" class="btn btn-secondary btn-small">🛍️ Continue Shopping</a>
+                <button class="btn btn-danger btn-small" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <div id="alert-container"></div>
+
+        <!-- Orders Section -->
+        <div class="glass-card">
+            <h2 style="margin-bottom: 1.5rem;">Order History</h2>
+
+            <div id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p class="loading-text">Loading orders...</p>
+            </div>
+
+            <div id="orders-container" class="orders-grid"></div>
+
+            <div id="empty-state" style="display: none;" class="empty-state">
+                <div class="empty-state-icon">📦</div>
+                <p class="empty-state-text">No orders yet</p>
+                <a href="shop.html" class="btn btn-primary" style="margin-top: 1rem;">Start Shopping</a>
+            </div>
+
+            <!-- Pagination -->
+            <div id="pagination" class="pagination" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script src="orders.js"></script>
+</body>
+
+</html>

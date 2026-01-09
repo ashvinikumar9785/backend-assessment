@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - E-Commerce Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛍️ Shop</h1>
+            <div class="header-actions">
+                <span id="user-name" style="color: var(--text-muted);"></span>
+                <a href="orders.html" class="btn btn-secondary btn-small">📦 My Orders</a>
+                <button class="btn btn-danger btn-small" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <div id="alert-container"></div>
+
+        <!-- Products Section -->
+        <div class="glass-card">
+            <h2 style="margin-bottom: 1.5rem;">Available Products</h2>
+            <div id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p class="loading-text">Loading products...</p>
+            </div>
+            <div id="products-container" class="products-grid"></div>
+            <div id="empty-state" style="display: none;" class="empty-state">
+                <div class="empty-state-icon">📦</div>
+                <p class="empty-state-text">No products available</p>
+            </div>
+        </div>
+
+        <!-- Shopping Cart -->
+        <div class="glass-card cart-section" id="cart-section" style="display: none;">
+            <h2 style="margin-bottom: 1.5rem;">
+                🛒 Shopping Cart
+                <span class="cart-badge">
+                    <span class="cart-count" id="cart-count">0</span>
+                </span>
+            </h2>
+
+            <div id="cart-items" class="cart-items"></div>
+
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="cart-total-amount" id="cart-total">₹0</span>
+            </div>
+
+            <button class="btn btn-success btn-block" onclick="placeOrder()">
+                ✨ Place Order
+            </button>
+        </div>
+    </div>
+
+    <script src="shop.js"></script>
+</body>
+
+</html>

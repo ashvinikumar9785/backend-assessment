@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - E-Commerce Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <div class="login-container">
+        <div class="glass-card login-card">
+            <h1>🛍️ Welcome</h1>
+            <p>Sign in to start shopping</p>
+            
+            <div id="alert-container"></div>
+            
+            <!-- Google Sign-In Button -->
+            <div id="g_id_onload"
+                 data-client_id="YOUR_GOOGLE_CLIENT_ID"
+                 data-callback="handleGoogleLogin"
+                 data-auto_prompt="false">
+            </div>
+            <div class="g_id_signin" 
+                 data-type="standard"
+                 data-size="large"
+                 data-theme="filled_black"
+                 data-text="sign_in_with"
+                 data-shape="rectangular"
+                 data-logo_alignment="left"
+                 data-width="100%">
+            </div>
+            
+            <div class="divider">
+                <span>OR FOR TESTING</span>
+            </div>
+            
+            <!-- Mock Login Buttons for Development -->
+            <button class="btn btn-secondary btn-block" onclick="mockAdminLogin()">
+                🔑 Login as Admin (Dev)
+            </button>
+            <button class="btn btn-secondary btn-block" onclick="mockUserLogin()">
+                👤 Login as User (Dev)
+            </button>
+            
+            <p style="margin-top: 2rem; font-size: 0.875rem; color: var(--text-muted);">
+                By signing in, you agree to our Terms of Service and Privacy Policy
+            </p>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>
